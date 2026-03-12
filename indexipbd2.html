@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastruktur Big Data & Sistem Terdistribusi</title>
+    <style>
+        :root {
+            --primary: #0052cc;
+            --secondary: #172b4d;
+            --bg-light: #f4f5f7;
+            --text-dark: #333333;
+            --text-muted: #5e6c84;
+            --border: #dfe1e6;
+            --link: #0065ff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary);
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        header p { font-size: 1.1rem; color: #b3bac5; max-width: 800px; margin: 0 auto; }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem 4rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 { color: var(--primary); font-size: 1.3rem; margin-top: 2rem; margin-bottom: 1rem; }
+        p { margin-bottom: 1.5rem; text-align: justify; }
+        ul { margin-bottom: 1.5rem; padding-left: 2rem; }
+        li { margin-bottom: 0.8rem; }
+        
+        a { color: var(--link); text-decoration: none; font-weight: 500; }
+        a:hover { text-decoration: underline; }
+
+        .image-placeholder {
+            background-color: #f8f9fa;
+            border: 1px solid #c1c7d0;
+            padding: 1rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+        
+        .image-placeholder img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .references {
+            background-color: #ebecf0;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+
+        .references h3 { margin-top: 0; color: var(--secondary); }
+        .references ol { padding-left: 1.5rem; font-size: 0.95rem; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--secondary);
+            color: #b3bac5;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 2rem; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Membangun Fondasi Big Data: Arsitektur dan Sistem Terdistribusi</h1>
+        <p>Panduan komprehensif mengenai konsep Data Engineering, pengelolaan Big Data, hingga mekanisme keandalan sistem berskala besar.</p>
+    </header>
+
+    <div class="container">
+        
+        <h2>1. Konsep Dasar Data Engineering</h2>
+        <p>Di era digital, data merupakan aset paling berharga bagi sebuah organisasi. Namun, data mentah tidak dapat memberikan wawasan bisnis tanpa adanya pemrosesan yang tepat. Data Engineering adalah disiplin yang berfokus pada perancangan, pembangunan, dan pemeliharaan sistem pengelolaan data agar data siap digunakan untuk analitik, machine learning, dan pengambilan keputusan[cite: 17].</p>
+        
+        <p>Menurut arsitektur alur kerja yang dipublikasikan oleh <a href="https://www.timeplus.com/post/data-pipeline-architecture" target="_blank">Timeplus</a> [cite: 19], seorang Data Engineer bertanggung jawab membangun <em>data pipeline</em> dari data mentah menjadi data siap pakai[cite: 27]. Mereka juga mengelola infrastruktur skala besar serta menjamin kualitas, konsistensi, dan ketersediaan data[cite: 28, 29].</p>
+
+        <p>Alur kerja (workflow) dalam disiplin ini terdiri dari beberapa komponen utama[cite: 20]:</p>
+        <ul>
+            <li><strong>Data Source:</strong> Sumber asal data yang dapat berupa database, antarmuka API, perangkat IoT, catatan log, hingga platform media sosial[cite: 21].</li>
+            <li><strong>Data Ingestion:</strong> Proses penyerapan atau pengambilan data dari berbagai sumber, yang umumnya dilakukan secara <em>batch</em> atau <em>stream</em>[cite: 22].</li>
+            <li><strong>Data Storage:</strong> Tempat penyimpanan sentral seperti <em>data lake</em> atau <em>data warehouse</em>[cite: 23].</li>
+            <li><strong>Data Processing:</strong> Tahap pengolahan komputasional yang mencakup pembersihan (cleaning), transformasi, dan agregasi data[cite: 24].</li>
+            <li><strong>Data Serving:</strong> Lapisan akhir penyajian data untuk alat Business Intelligence (BI), dashboard, API, hingga model Machine Learning[cite: 25].</li>
+        </ul>
+
+        <h2>2. Memahami Big Data dan Karakteristik 5V</h2>
+        <p>Big Data adalah kumpulan data yang terlalu besar, cepat, dan kompleks untuk diproses dengan sistem tradisional[cite: 49]. Karakteristik utama Big Data secara global diidentifikasi melalui konsep 5V[cite: 30]:</p>
+        <ul>
+            <li><strong>Volume:</strong> Ukuran data yang sangat besar[cite: 34, 35]. Contoh penerapannya adalah log miliaran transaksi e-commerce[cite: 36].</li>
+            <li><strong>Velocity:</strong> Data masuk sangat cepat[cite: 37, 38]. Contohnya adalah data sensor IoT secara <em>real-time</em>[cite: 39].</li>
+            <li><strong>Variety:</strong> Format data beragam [cite: 40, 41], meliputi teks, gambar, video, dan JSON[cite: 42].</li>
+            <li><strong>Veracity:</strong> Tingkat keakuratan data[cite: 43, 44]. Contohnya adalah data media sosial yang penuh noise[cite: 45].</li>
+            <li><strong>Value:</strong> Nilai bisnis yang dihasilkan [cite: 46, 47], seperti sistem rekomendasi produk cerdas[cite: 48].</li>
+        </ul>
+
+        <h2>3. Arsitektur Data Modern</h2>
+        <p>Infrastruktur pengelolaan data terus berevolusi menuju ekosistem terpadu. Berdasarkan publikasi <a href="https://a16z.com/emerging-architectures-for-modern-data-infrastructure/" target="_blank">Andreessen Horowitz (a16z)</a> mengenai <em>Emerging Architectures for Modern Data Infrastructure</em>[cite: 50], arsitektur modern menghubungkan tahapan pengelolaan secara dinamis.</p>
+        <p>Arsitektur ini menggabungkan tahapan <strong>Data Ingestion</strong> dari beragam sumber untuk diarahkan ke <strong>Data Storage</strong> modern berbasis <em>cloud</em>. Data tersebut lalu diolah dalam lapisan <strong>Data Processing</strong> untuk dibersihkan, dan didistribusikan melalui <strong>Data Serving</strong> agar siap dikonsumsi oleh para analis[cite: 6].</p>
+
+        <h2>4. Teorema CAP dalam Sistem Terdistribusi</h2>
+        <p>Dalam merancang infrastruktur terdistribusi, pengembang dibatasi oleh <strong>CAP Theorem</strong>. Seperti yang dijelaskan oleh Koushik Das dalam <a href="https://www.linkedin.com/pulse/cap-theorem-balancing-consistency-availability-partition-koushik-das/" target="_blank">artikel jurnalnya di LinkedIn</a> [cite: 52], sebuah sistem terdistribusi tidak mungkin memberikan tiga jaminan berikut secara bersamaan secara optimal[cite: 51]:</p>
+        <ul>
+            <li><strong>Consistency:</strong> Jaminan di mana semua <em>node</em> melihat data yang sama pada waktu yang sama[cite: 51].</li>
+            <li><strong>Availability:</strong> Jaminan di mana setiap <em>request</em> selalu menerima respons sukses atau gagal[cite: 51].</li>
+            <li><strong>Partition Tolerance:</strong> Jaminan bahwa sistem terus beroperasi meskipun terjadi kegagalan jaringan antarnode[cite: 51].</li>
+        </ul>
+
+        <h2>5. Pendekatan Skalabilitas (Scalability)</h2>
+        <p>Seiring bertambahnya muatan data, infrastruktur harus mampu diskalakan. Seperti yang diulas dalam <a href="https://medium.com/javarevisited/difference-between-horizontal-scalability-vs-vertical-scalability-67455efc91c" target="_blank">Medium - Javarevisited</a> [cite: 54], terdapat dua pendekatan konseptual[cite: 53]:</p>
+        <ul>
+            <li><strong>Vertical Scaling:</strong> Peningkatan kekuatan pemrosesan pada satu mesin secara spesifik[cite: 54].</li>
+            <li><strong>Horizontal Scaling:</strong> Peningkatan skala dengan cara menambah jumlah mesin yang beroperasi secara paralel[cite: 54].</li>
+        </ul>
+
+        <h2>6. Keandalan Sistem dan Fault Tolerance</h2>
+        <p>Keandalan adalah kunci operasi Big Data. Berdasarkan ilustrasi arsitektur dari <a href="https://kodekloud.com" target="_blank">KodeKloud</a>[cite: 55], terdapat perbedaan fundamental antara konsep <em>High Availability</em> dan <em>Fault Tolerance</em>.</p>
+        <p>Sistem dengan <strong>Fault Tolerance</strong> memberikan perlindungan maksimal dengan mengutamakan <em>uptime</em> hingga 100% menggunakan sistem redundansi yang sangat kuat. Hal ini mencakup mekanisme replikasi data ke berbagai <em>node</em> agar proses <em>recovery</em> terjadi seketika tanpa jeda ketika terjadi kegagalan sistem. Namun, sistem ini memiliki kelemahan berupa biaya operasional yang jauh lebih tinggi[cite: 55].</p>
+
+        <div class="references">
+            <h3>Referensi Ilmiah & Bacaan Lanjutan</h3>
+            <ol>
+                <li>Timeplus. <em>Data Pipeline Architecture</em>. Diakses dari <a href="https://www.timeplus.com/post/data-pipeline-architecture" target="_blank">https://www.timeplus.com/post/data-pipeline-architecture</a>[cite: 19].</li>
+                <li>Bornstein, M., Casado, M., &amp; Li, J. (a16z). <em>Emerging Architectures for Modern Data Infrastructure</em>. Diakses dari <a href="https://a16z.com/emerging-architectures-for-modern-data-infrastructure/" target="_blank">https://a16z.com/emerging-architectures-for-modern-data-infrastructure/</a>[cite: 50].</li>
+                <li>Das, Koushik. <em>CAP Theorem: Balancing Consistency, Availability, and Partition Tolerance</em>. LinkedIn Pulse. Diakses dari <a href="https://www.linkedin.com/pulse/cap-theorem-balancing-consistency-availability-partition-koushik-das/" target="_blank">https://www.linkedin.com/pulse/cap-theorem-balancing-consistency-availability-partition-koushik-das/</a>[cite: 52].</li>
+                <li>Javarevisited. <em>Difference between Horizontal Scalability vs Vertical Scalability</em>. Medium. Diakses dari <a href="https://medium.com/javarevisited/difference-between-horizontal-scalability-vs-vertical-scalability-67455efc91c" target="_blank">https://medium.com/javarevisited/difference-between-horizontal-scalability-vs-vertical-scalability-67455efc91c</a>[cite: 54].</li>
+                <li>KodeKloud. <em>High Availability vs Fault Tolerance</em>.[cite: 55].</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Artikel ditulis untuk pemenuhan tugas Infrastruktur Big Data. &copy; 2026</p>
+    </footer>
+
+</body>
+</html>

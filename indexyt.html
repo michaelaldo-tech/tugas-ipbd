@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Lengkap Docker untuk Pemula - Step by Step</title>
+    <style>
+        :root {
+            --primary-blue: #2496ed;
+            --dark-bg: #1e1e1e;
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-body: #f8f9fa;
+            --code-bg: #2d2d2d;
+            --code-text: #f8f8f2;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+        }
+
+        /* Header Styling */
+        header {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-blue);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Layout Container */
+        .layout-wrapper {
+            max-width: 1100px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* Sidebar Table of Contents */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark-bg);
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--dark-bg);
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            scroll-margin-top: 2rem;
+        }
+
+        h2::before {
+            content: "🐳 ";
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 2rem 0;
+            color: #0d47a1;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Styling */
+        code {
+            background-color: #f1f3f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: "Consolas", monospace;
+            color: #e83e8c;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "Consolas", monospace;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark-bg);
+            color: #888;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .layout-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mastering Docker: Zero to Hero</h1>
+        <p>Tutorial praktis dari konsep fundamental hingga deployment arsitektur microservices untuk Software Engineer modern.</p>
+    </header>
+
+    <div class="layout-wrapper">
+        
+        <aside class="sidebar">
+            <h3>Daftar Materi</h3>
+            <ul>
+                <li><a href="#pendahuluan">Pendahuluan: Masalah Klasik Developer</a></li>
+                <li><a href="#bab1">Bab 1: Arsitektur Docker Dasar</a></li>
+                <li><a href="#bab2">Bab 2: CLI & Perintah Wajib</a></li>
+                <li><a href="#bab3">Bab 3: Teknik Troubleshooting</a></li>
+                <li><a href="#bab4">Bab 4: Meracik Dockerfile</a></li>
+                <li><a href="#bab5">Bab 5: Orkestrasi Docker Compose</a></li>
+                <li><a href="#bab6">Bab 6: Rilis ke Docker Registry</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="pendahuluan">
+                <span class="step-badge">Start Here</span>
+                <p>Dalam dunia pengembangan perangkat lunak, kalimat <strong>"Aplikasi ini jalan kok di laptop saya, kenapa pas di server error?"</strong> adalah mimpi buruk. Masalah ini biasa terjadi karena perbedaan sistem operasi, hilangnya file dependensi, atau konflik versi *software* (misalnya laptop pakai PHP 8, server masih PHP 5).</p>
+                
+                <p>Untuk mengatasi kekacauan tersebut, lahirlah sebuah teknologi bernama <strong>Docker</strong>. Tutorial ini akan membimbing Anda langkah demi langkah menguasai alat revolusioner ini.</p>
+            </section>
+
+            <section id="bab1">
+                <h2>Bab 1: Arsitektur & Fundamental Docker</h2>
+                <p>Docker membungkus kode aplikasi Anda beserta seluruh konfigurasinya ke dalam sebuah wadah terisolasi yang disebut <strong>Container</strong>. Tidak ada lagi proses instalasi manual yang rawan gagal.</p>
+                
+                <h3>Image vs Container</h3>
+                <p>Dua istilah ini paling sering membuat pemula kebingungan. Mari kita bedah:</p>
+                <ul>
+                    <li><strong>Docker Image:</strong> Ini adalah <em>blueprint</em> (cetak biru) atau file mentah dari aplikasi Anda. Sifatnya statis dan tidak bisa dijalankan. Image dibangun dari tumpukan instruksi.</li>
+                    <li><strong>Docker Container:</strong> Ini adalah <em>wujud nyata</em> dari Image yang sedang dihidupkan. Anda bisa menyalakan sepuluh Container sekaligus hanya dari satu Image yang sama.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Mitos: Docker itu sama dengan Virtual Machine (VM)?</strong><br>
+                    Salah besar! VM memvirtualisasikan <em>Hardware</em>, artinya ia butuh Sistem Operasi Tamu (Guest OS) penuh yang ukurannya bergiga-giga. Sedangkan Docker hanya memvirtualisasikan <em>Software/OS Layer</em>. Ia meminjam Kernel dari OS utama laptop Anda, membuat Container sangat ringan (hanya hitungan Megabyte) dan bisa menyala dalam 1 detik.
+                </div>
+            </section>
+
+            <section id="bab2">
+                <h2>Bab 2: Persiapan CLI & 8 Perintah Wajib</h2>
+                <p>Setelah menginstal Docker Desktop di laptop Anda, buka Terminal atau Command Prompt. Anda resmi akan berinteraksi menggunakan <em>Command Line Interface</em> (CLI).</p>
+                
+                <p>Hafalkan 8 perintah fundamental berikut dalam keseharian Anda:</p>
+<pre><code><span class="code-comment"># 1. Menarik image dari internet (Docker Hub) tanpa menjalankannya</span>
+docker pull nginx:latest
+
+<span class="code-comment"># 2. Menjalankan container baru di background (-d) dan mapping port (-p)</span>
+<span class="code-comment"># Port 8080 (laptop kita) akan diteruskan ke Port 80 (milik container)</span>
+docker run -d -p 8080:80 --name server-keren-saya nginx
+
+<span class="code-comment"># 3. Mengecek container apa saja yang sedang menyala saat ini</span>
+docker ps
+
+<span class="code-comment"># 4. Mengecek seluruh container (termasuk yang sudah mati/berhenti)</span>
+docker ps -a
+
+<span class="code-comment"># 5. Menghentikan container yang sedang jalan</span>
+docker stop server-keren-saya
+
+<span class="code-comment"># 6. Menghapus container dari laptop (pastikan sudah distop dulu)</span>
+docker rm server-keren-saya
+
+<span class="code-comment"># 7. Mengecek daftar Image mentah yang ada di laptop kita</span>
+docker images
+
+<span class="code-comment"># 8. Menghapus Image dari laptop untuk menghemat memori</span>
+docker rmi nginx:latest</code></pre>
+            </section>
+
+            <section id="bab3">
+                <h2>Bab 3: Teknik Troubleshooting Tingkat Lanjut</h2>
+                <p>Bagaimana jika aplikasi di dalam Container tiba-tiba *crash* atau *error*? Karena sistemnya terisolasi, kita tidak bisa mengeceknya dari file explorer biasa. Gunakan dua jurus ini:</p>
+
+                <h3>1. Membaca Log Aplikasi</h3>
+                <p>Sama seperti mengecek <em>blackbox</em> pesawat, perintah ini akan memunculkan semua rekaman aktivitas atau <em>error</em> yang dicetak oleh aplikasi Anda.</p>
+<pre><code>docker logs server-keren-saya</code></pre>
+
+                <h3>2. Masuk ke Ruang Mesin (Interactive Shell)</h3>
+                <p>Jika membaca log tidak cukup, Anda bisa "membobol masuk" secara legal ke dalam sistem operasi Linux mungil di dalam container tersebut menggunakan perintah <code>exec</code>.</p>
+<pre><code><span class="code-comment"># -it berarti Interactive Terminal</span>
+<span class="code-comment"># sh adalah program shell (terminal) bawaan Linux Alpine/Ubuntu</span>
+docker exec -it server-keren-saya sh
+
+<span class="code-comment"># Setelah perintah di atas diketik, Anda kini berada DI DALAM container!</span>
+<span class="code-comment"># Anda bisa mengetik 'ls', 'cd', atau mengedit file langsung di dalamnya.</span></code></pre>
+            </section>
+
+            <section id="bab4">
+                <h2>Bab 4: Meracik Dockerfile Sendiri</h2>
+                <p>Selama ini kita hanya memakai Image orang lain. Sekarang, mari kita buat Image untuk kode aplikasi kita sendiri. Resep untuk membuat Image ditulis dalam file bernama <code>Dockerfile</code> (tanpa ekstensi apa pun).</p>
+
+                <h3>Studi Kasus 1: Aplikasi Node.js (JavaScript)</h3>
+                <p>Buat file <code>Dockerfile</code> di folder proyek Anda dan isi dengan kode berikut:</p>
+<pre><code><span class="code-comment"># Pilih OS dasar. Alpine adalah versi Linux teringan (cuma ~5MB)</span>
+FROM node:14-alpine
+
+<span class="code-comment"># Tentukan folder kerja di dalam container</span>
+WORKDIR /app
+
+<span class="code-comment"># Copy package.json dulu untuk efisiensi caching saat build</span>
+COPY package.json ./
+
+<span class="code-comment"># Install dependensi (node_modules) di dalam container</span>
+RUN npm install
+
+<span class="code-comment"># Copy sisa seluruh kodingan ke dalam container</span>
+COPY . .
+
+<span class="code-comment"># Beritahu Docker bahwa aplikasi ini akan jalan di port 3000</span>
+EXPOSE 3000
+
+<span class="code-comment"># Perintah mutlak yang dieksekusi saat container pertama kali menyala</span>
+CMD ["npm", "start"]</code></pre>
+                <p>Lalu, bangun Image Anda dengan perintah: <code>docker build -t nama-app-saya:v1 .</code></p>
+
+                <h3>Studi Kasus 2: Multi-stage Build untuk Golang</h3>
+                <p>Bahasa pemrogaman yang di-<em>compile</em> (seperti Golang, Java, C++) akan menghasilkan ukuran file yang bengkak jika disatukan dengan <em>compiler</em>-nya. Gunakan teknik <strong>Multi-stage Build</strong> memisahkan mesin <em>builder</em> dan mesin <em>runner</em>.</p>
+<pre><code><span class="code-comment"># --- TAHAP 1: BUILDER ---</span>
+FROM golang:1.16-alpine AS tahap-build
+WORKDIR /app
+COPY . .
+<span class="code-comment"># Compile kode Go menjadi file binary mentah bernama 'aplikasiku'</span>
+RUN go build -o aplikasiku . 
+
+<span class="code-comment"># --- TAHAP 2: RUNNER (Final Image) ---</span>
+FROM alpine:latest
+WORKDIR /app
+<span class="code-comment"># HANYA ambil file 'aplikasiku' dari tahap-build, tinggalkan sisanya!</span>
+COPY --from=tahap-build /app/aplikasiku .
+
+CMD ["./aplikasiku"]</code></pre>
+                <p>Hasilnya? Image Golang Anda yang awalnya berukuran 800MB bisa menyusut drastis menjadi hanya sekitar 15MB!</p>
+            </section>
+
+            <section id="bab5">
+                <h2>Bab 5: Orkestrasi dengan Docker Compose</h2>
+                <p>Di dunia nyata, satu aplikasi web tidak berdiri sendiri. Ia butuh <em>Database</em> (misal MySQL) dan <em>Cache</em> (misal Redis). Mengetik <code>docker run</code> berulang kali lalu menyambungkan jaringannya secara manual sungguh merepotkan.</p>
+                <p>Solusinya: <strong>Docker Compose</strong>. Anda cukup mendefinisikan seluruh arsitektur Anda dalam satu file YAML bernama <code>docker-compose.yml</code>.</p>
+
+<pre><code>version: '3.8'
+
+services:
+  <span class="code-comment"># Container Web Backend Kita</span>
+  backend-app:
+    build: .             <span class="code-comment"># Build dari Dockerfile di folder ini</span>
+    ports:
+      - "5000:5000"
+    depends_on:          <span class="code-comment"># Jangan nyalakan web sebelum database menyala!</span>
+      - database-mysql
+      - cache-redis
+
+  <span class="code-comment"># Container Database</span>
+  database-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password_rahasia
+      MYSQL_DATABASE: db_toko
+    volumes:
+      - db_data:/var/lib/mysql
+
+  <span class="code-comment"># Container Cache</span>
+  cache-redis:
+    image: redis:alpine
+
+<span class="code-comment"># Menyimpan data database secara permanen (persistent) di laptop</span>
+volumes:
+  db_data:
+</code></pre>
+                <p>Sekarang, cukup ketik satu perintah ajaib ini di terminal Anda:</p>
+                <pre><code>docker-compose up -d</code></pre>
+                <p>Docker akan otomatis men-<em>download</em> MySQL, Redis, mem-<em>build</em> web Anda, merangkai jaringannya secara otomatis, dan menyalakannya di latar belakang. Luar biasa, bukan?</p>
+            </section>
+
+            <section id="bab6">
+                <h2>Bab 6: Rilis Aplikasi ke Publik (Docker Registry)</h2>
+                <p>Langkah pamungkas. Setelah aplikasi berjalan sempurna, Anda harus mendistribusikannya agar bisa digunakan di *server production* atau ditarik oleh teman satu tim.</p>
+                <p>Tempat untuk mengunggah Image ini disebut <strong>Registry</strong>, salah satu yang paling populer adalah <em>Docker Hub</em>.</p>
+
+                <p>Ikuti 3 langkah rilis ini:</p>
+<pre><code><span class="code-comment"># 1. Login ke akun Docker Hub Anda (masukkan username & password)</span>
+docker login
+
+<span class="code-comment"># 2. Beri "Tag" (label nama ulang) pada image lokal Anda </span>
+<span class="code-comment"># Format wajib: [username_docker_hub]/[nama_app]:[versi]</span>
+docker tag aplikasi-lokal-saya:v1 budi_developer/aplikasi-keren:v1
+
+<span class="code-comment"># 3. Lempar/Upload image tersebut ke internet!</span>
+docker push budi_developer/aplikasi-keren:v1</code></pre>
+                
+                <div class="highlight-box">
+                    <strong>Selesai! 🎉</strong><br>
+                    Sekarang, administrator server perusahaan Anda tinggal membuka terminal di server mereka, lalu mengetik <code>docker pull budi_developer/aplikasi-keren:v1</code>. Aplikasi Anda akan berjalan 100% sama persis tanpa ada error dependensi sedikitpun!
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>Tutorial Manajemen Infrastruktur dan Kontainerisasi. &copy; 2026 Tech Mastery Guide.</p>
+    </footer>
+
+</body>
+</html>
